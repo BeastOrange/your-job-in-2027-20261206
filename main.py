@@ -1,3 +1,5 @@
+"""Validate and atomically write the make.fun single-line competition entry to entry.txt."""
+
 import os
 import sys
 import tempfile
@@ -8,7 +10,7 @@ LINE = "By 2027, the model that writes my code will review its own pull requests
 def main() -> int:
     if not (1 <= len(LINE) <= 140) or "\n" in LINE or "\r" in LINE:
         print(
-            "Error: LINE must be 1 to 140 characters with no newline or carriage return.",
+            "Validation failed: LINE must be a single line of 1 to 140 characters without newlines or carriage returns.",
             file=sys.stderr,
         )
         return 1
